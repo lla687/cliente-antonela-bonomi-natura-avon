@@ -1,0 +1,124 @@
+/* Colores: si querés cambiar el tono de la página, es solo acá */
+:root {
+  color-scheme: light;
+  --naranja: #f48646;
+  --naranja-oscuro: #b8440a;  /* para textos: se lee bien sobre blanco */
+  --durazno: #ffe3d0;
+  --gris-fondo: #f6f6f6;
+  --texto: #1f1f1f;
+  --gris: #5f5f5f;
+  --rosa-avon: #c2185b;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding-bottom: 88px;  /* lugar para la barra del pedido */
+  background: white;
+  color: var(--texto);
+  font: 16px/1.5 Roboto, system-ui, sans-serif;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(30px, 7vw, 52px); line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(24px, 5vw, 34px); line-height: 1.15; }
+img { display: block; max-width: 100%; }
+
+.ancho { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+main.ancho, section.ancho, .fondo-gris, .sumate { padding-top: 36px; padding-bottom: 36px; }
+.gris { color: var(--gris); }
+.chica { font-size: 14px; margin-top: 20px; }
+
+a:focus-visible, button:focus-visible { outline: 3px solid var(--naranja-oscuro); outline-offset: 2px; }
+
+/* Botones */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 8px 22px;
+  border: 0; border-radius: 99px;
+  font: 700 16px/1.2 Roboto, sans-serif; text-align: center;
+  color: black; text-decoration: none; cursor: pointer;
+}
+.naranja { background: var(--naranja); }
+.blanco { background: white; }
+
+/* Portada */
+.portada { background: linear-gradient(120deg, #ffe9da, #fbb98d); padding: 20px 0; }
+.presentacion { display: grid; grid-template-columns: 1fr 38%; gap: 16px; align-items: center; }
+.presentacion img { width: 100%; max-width: 300px; height: auto; border-radius: 28px; justify-self: end; }
+.presentacion h1 { margin: 4px 0 8px; }
+.botones { display: grid; gap: 10px; margin-top: 18px; }
+
+/* Aviso */
+.aviso { display: block; background: var(--naranja-oscuro); color: white; padding: 13px 16px; text-align: center; font-weight: 700; text-decoration: none; }
+
+.vencido { margin-top: 14px; padding: 14px 18px; border-radius: 20px; background: var(--durazno); font-weight: 700; }
+
+/* Filtros */
+.filtros { display: flex; gap: 4px; overflow-x: auto; margin: 16px 0; padding: 5px; background: var(--gris-fondo); border-radius: 99px; scrollbar-width: none; }
+.filtros button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: none; color: var(--texto); font: 500 15px Roboto, sans-serif; cursor: pointer; }
+.filtros button[aria-pressed=true] { background: var(--naranja); color: black; font-weight: 700; }
+
+/* Productos: 2 por fila en el celular, 4 en la compu */
+.grilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 12px; }
+article { display: flex; flex-direction: column; }
+article h3 { font-size: 16px; line-height: 1.25; margin: 2px 0; }
+article p { font-size: 14px; line-height: 1.35; }
+article small { font-size: 13px; font-weight: 700; color: var(--naranja-oscuro); }
+article small.Avon { color: var(--rosa-avon); }
+.foto { position: relative; margin-bottom: 10px; }
+.foto img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px; background: var(--gris-fondo); }
+.foto span { position: absolute; top: 10px; left: 10px; background: white; border-radius: 99px; padding: 4px 10px; font-size: 13px; font-weight: 700; box-shadow: 0 1px 6px #0002; }
+.precio { margin: auto 0 10px; padding-top: 8px; }
+.precio s { display: block; color: var(--gris); }
+.precio b { display: block; font-size: 21px; line-height: 1.2; }
+.precio em { font-style: normal; font-weight: 700; color: var(--naranja-oscuro); }
+.cantidad { display: flex; align-items: center; justify-content: space-between; border-radius: 99px; background: var(--durazno); }
+.cantidad button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--naranja); color: black; font: 700 22px Roboto, sans-serif; cursor: pointer; }
+
+/* Revistas */
+.fondo-gris { background: var(--gris-fondo); }
+.revistas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+.revistas a { display: flex; flex-direction: column; justify-content: flex-end; min-height: 130px; padding: 14px; border-radius: 20px; color: white; font-size: 14px; text-decoration: none; }
+.revistas b { font-size: 18px; line-height: 1.15; }
+.revistas .natura { background: var(--naranja); color: black; }
+.revistas .avon { background: var(--rosa-avon); }
+.revistas .casa { background: #17697f; }
+
+/* Cómo comprar */
+.pasos { display: grid; gap: 16px; margin: 18px 0 0; padding-left: 22px; }
+.pasos li::marker { color: var(--naranja-oscuro); font-weight: 700; }
+.pasos b { display: block; font-size: 18px; }
+
+/* Cómo pagar */
+.pagos { display: grid; gap: 14px; margin-top: 18px; }
+.pago { display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: 24px; background: white; }
+.pago h3 { font-size: 22px; line-height: 1.2; }
+.pago .boton { margin-top: auto; }
+.borde { border: 2px solid var(--naranja); }
+.medios { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.medios li { padding: 6px 14px; border-radius: 99px; background: var(--durazno); font-weight: 500; font-size: 15px; }
+
+/* Sumate y pie */
+.sumate { background: var(--durazno); }
+.sumate p { max-width: 560px; margin: 8px 0 18px; }
+footer { padding: 28px 16px; text-align: center; font-size: 14px; color: var(--gris); }
+footer a { display: inline-block; padding: 10px; color: var(--naranja-oscuro); font-size: 16px; font-weight: 700; }
+
+/* Barra del pedido */
+.pedido { position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 520px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 7px 7px 20px; border-radius: 99px; background: var(--texto); color: white; font-weight: 700; box-shadow: 0 6px 20px #0005; }
+.pedido .boton { flex: none; }
+
+/* Pantallas más grandes */
+@media (min-width: 700px) {
+  .presentacion { gap: 32px; }
+  .botones { display: flex; }
+  .grilla { grid-template-columns: repeat(3, 1fr); gap: 32px 20px; }
+  .pasos { grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .pagos { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1000px) {
+  .grilla { grid-template-columns: repeat(4, 1fr); }
+}
