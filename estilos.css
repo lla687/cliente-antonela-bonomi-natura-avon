@@ -49,6 +49,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--naranja-oscuro)
 .presentacion { display: grid; grid-template-columns: 1fr 38%; gap: 16px; align-items: center; }
 .presentacion img { width: 100%; max-width: 300px; height: auto; border-radius: 28px; justify-self: end; }
 .presentacion h1 { margin: 4px 0 8px; }
+.nivel { display: inline-block; padding: 6px 14px; border-radius: 99px; background: #ffe08a; color: #5c3d00; font-size: 15px; font-weight: 700; }
 .botones { display: grid; gap: 10px; margin-top: 18px; }
 
 /* Aviso */
