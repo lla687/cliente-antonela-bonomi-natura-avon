@@ -31,7 +31,7 @@ const AVISO = {
 // ---------- ENTREGA INMEDIATA ----------
 // Lo que la clienta ya tiene en su casa. Si la lista está vacía, la sección no se ve.
 // Es igual a un producto común, más "unidades": cuántas quedan.
-// La categoria arma los botones de la sección: perfumes, cuerpo, maquillaje, rostro.
+// La categoria arma los botones de la sección: perfumes, cuerpo, maquillaje, rostro, cabello, solares.
 // Los primeros 6 se ven siempre. El resto aparece al tocar "ver todo".
 // Cuando se vende el último, borrá el renglón o poné unidades: 0
 // Ejemplo:
@@ -58,6 +58,8 @@ const STOCK = [
   { nombre: "Repuesto crema frambuesa y pimienta rosa", detalle: "Tododia, 400 ml", marca: "Natura", categoria: "cuerpo", precio: 13500, antes: 17000, unidades: 5, img: "stock/repuesto-frambuesa" },
   { nombre: "Jabones mango rosa y agua de coco", detalle: "Tododia, 5 de 90 g", marca: "Natura", categoria: "cuerpo", precio: 13000, antes: 16200, unidades: 1, img: "stock/jabones-mango" },
   { nombre: "Jabones frambuesa y pimienta rosa", detalle: "Tododia, 5 de 90 g", marca: "Natura", categoria: "cuerpo", precio: 13000, antes: 16200, unidades: 1, img: "stock/jabones-frambuesa" },
+  { nombre: "Body splash cereza negra y praliné", detalle: "Tododia, 200 ml", marca: "Natura", categoria: "cuerpo", precio: 30000, antes: 33100, unidades: 1, img: "stock/splash-cereza" },
+  { nombre: "Crema cereza negra y praliné", detalle: "Tododia, 400 ml", marca: "Natura", categoria: "cuerpo", precio: 20000, antes: 22400, unidades: 2, img: "stock/crema-cereza" },
   { nombre: "Jabones cereza negra y praliné", detalle: "Tododia, 5 de 90 g", marca: "Natura", categoria: "cuerpo", precio: 15000, antes: 16200, unidades: 1, img: "stock/jabones-cereza" },
   { nombre: "Jabones mora roja y jabuticaba", detalle: "Tododia, 5 de 90 g", marca: "Natura", categoria: "cuerpo", precio: 14000, antes: 16200, unidades: 1, img: "stock/jabones-mora" },
   { nombre: "Base sérum Nude Me", detalle: "Una, 30 ml, tono 24F", marca: "Natura", categoria: "maquillaje", precio: 42000, antes: 62300, unidades: 1, img: "stock/nude-me" },
@@ -67,7 +69,7 @@ const STOCK = [
   { nombre: "Gloss labial con sérum", detalle: "Make Up + Care, FPS 20. Uno de cada tono: cereza, rosa encanto y nude rosado", marca: "Avon", categoria: "maquillaje", precio: 16900, antes: 30700, unidades: 3, aclarar: "tono", img: "stock/gloss-avon" },
   { nombre: "Rubor en polvo", detalle: "Ultra Color, 8 g. Uno de cada tono: red, rosa toscano y uva borgoña", marca: "Avon", categoria: "maquillaje", precio: 16000, antes: 29900, unidades: 3, aclarar: "tono", img: "stock/rubor" },
   { nombre: "Labial mate roseberry red", detalle: "Ultra Color, 3,6 g", marca: "Avon", categoria: "maquillaje", precio: 12000, antes: 19400, unidades: 1, img: "stock/labial-roseberry" },
-  { nombre: "Labial fucsia", detalle: "Color Trend Kiss Hidra, 3,6 g", marca: "Avon", categoria: "maquillaje", precio: 6000, antes: 10700, unidades: 1, img: "stock/labial-fucsia" },
+  { nombre: "Labial fucsia", detalle: "Color Trend Kiss Matte, 3,6 g", marca: "Avon", categoria: "maquillaje", precio: 6000, antes: 10700, unidades: 1, img: "stock/labial-fucsia" },
   { nombre: "Labial cremoso pink paradise", detalle: "Faces Multimix, 3,5 g", marca: "Natura", categoria: "maquillaje", precio: 9000, antes: 12500, unidades: 1, img: "stock/labial-faces" },
   { nombre: "Sérum para cejas", detalle: "Una, 4 g", marca: "Natura", categoria: "maquillaje", precio: 15000, antes: 39600, unidades: 1, img: "stock/serum-cejas" },
   { nombre: "Pincel delineador para cejas", detalle: "Una, 1,1 ml, tono castaño", marca: "Natura", categoria: "maquillaje", precio: 14000, antes: 26800, unidades: 1, img: "stock/delineador-cejas" },
@@ -79,6 +81,24 @@ const STOCK = [
   { nombre: "Bálsamo labial reparador", detalle: "Chronos Derma, 15 ml", marca: "Natura", categoria: "rostro", precio: 12000, antes: 17200, unidades: 1, img: "stock/balsamo-chronos" },
   { nombre: "Mascarilla facial hidratante", detalle: "Faces, 20 ml", marca: "Natura", categoria: "rostro", precio: 5000, unidades: 2, img: "stock/mascara-hidratante" },
   { nombre: "Mascarilla facial refrescante", detalle: "Faces, 20 ml", marca: "Natura", categoria: "rostro", precio: 5000, unidades: 1, img: "stock/mascara-refrescante" },
+  { nombre: "Shampoo fuerza y reparación", detalle: "Lumina, 300 ml", marca: "Natura", categoria: "cabello", precio: 11000, antes: 14200, unidades: 1, img: "stock/cab-shampoo-fuerza" },
+  { nombre: "Acondicionador fuerza y reparación", detalle: "Lumina, 300 ml", marca: "Natura", categoria: "cabello", precio: 11000, antes: 14200, unidades: 1, img: "stock/cab-acond-fuerza" },
+  { nombre: "Acondicionador daños extremos", detalle: "Lumina, 300 ml", marca: "Natura", categoria: "cabello", precio: 11000, antes: 14200, unidades: 1, img: "stock/cab-acond-danos" },
+  { nombre: "Shampoo nutrición", detalle: "Tododia durazno y almendras, 300 ml", marca: "Natura", categoria: "cabello", precio: 9000, antes: 11100, unidades: 1, img: "stock/cab-shampoo-nutri" },
+  { nombre: "Acondicionador nutrición", detalle: "Tododia durazno y almendras, 280 ml", marca: "Natura", categoria: "cabello", precio: 9000, antes: 11100, unidades: 1, img: "stock/cab-acond-nutri" },
+  { nombre: "Repuesto máscara nutrición de nanoprecisión", detalle: "Lumina, 250 ml", marca: "Natura", categoria: "cabello", precio: 11500, antes: 14600, unidades: 1, img: "stock/cab-nano" },
+  { nombre: "Repuesto máscara cabello seco o reseco", detalle: "Lumina nutrición y reparación, 250 ml", marca: "Natura", categoria: "cabello", precio: 12000, antes: 14600, unidades: 1, img: "stock/cab-nutricion" },
+  { nombre: "Repuesto máscara liso prolongado", detalle: "Lumina, para cabello liso o alisado, 250 ml", marca: "Natura", categoria: "cabello", precio: 12000, antes: 14600, unidades: 1, img: "stock/cab-liso" },
+  { nombre: "Repuesto máscara hidratación", detalle: "Tododia manzana verde y aloe vera, 250 ml", marca: "Natura", categoria: "cabello", precio: 9000, antes: 11300, unidades: 1, img: "stock/cab-hidrata" },
+  { nombre: "Repuesto máscara reparación", detalle: "Tododia flor de cereza y palta, 250 ml", marca: "Natura", categoria: "cabello", precio: 9000, antes: 11300, unidades: 1, img: "stock/cab-repara" },
+  { nombre: "Repuesto shampoo antioleosidad", detalle: "Lumina, 300 ml", marca: "Natura", categoria: "cabello", precio: 9000, antes: 11600, unidades: 1, img: "stock/cab-shampoo-oleo" },
+  { nombre: "Repuesto acondicionador antioleosidad", detalle: "Lumina, 300 ml", marca: "Natura", categoria: "cabello", precio: 9000, antes: 11600, unidades: 1, img: "stock/cab-acond-oleo" },
+  { nombre: "Repuesto acondicionador antiseñales", detalle: "Lumina, 300 ml", marca: "Natura", categoria: "cabello", precio: 9000, antes: 11600, unidades: 1, img: "stock/cab-acond-antisenales" },
+  { nombre: "Repuesto acondicionador reparación", detalle: "Tododia flor de cereza y palta, 280 ml", marca: "Natura", categoria: "cabello", precio: 7500, antes: 9000, unidades: 1, img: "stock/cab-acond-repara" },
+  { nombre: "Protector solar corporal FPS 30", detalle: "Natura Solar, 200 ml", marca: "Natura", categoria: "solares", precio: 22000, antes: 29900, unidades: 2, img: "stock/solar-30" },
+  { nombre: "Protector solar facial FPS 50", detalle: "Natura Solar, piel normal a seca, 50 ml", marca: "Natura", categoria: "solares", precio: 22000, antes: 29800, unidades: 3, img: "stock/solar-facial-50" },
+  { nombre: "Protector solar facial FPS 30", detalle: "Anew, extra mate para piel oleosa, 40 g", marca: "Avon", categoria: "solares", precio: 18000, antes: 31000, unidades: 1, img: "stock/solar-anew-30" },
+  { nombre: "Protector solar para niños FPS 50", detalle: "Avon Care Sun+ Kids, 120 ml", marca: "Avon", categoria: "solares", precio: 15100, unidades: 1, img: "stock/solar-kids" },
 ];
 
 // ---------- OFERTAS DEL CICLO (por encargo) ----------
