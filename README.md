@@ -22,6 +22,7 @@ Un folleto digital pensado para el celular, que se abre desde el link de su Inst
 - Guarda el pedido en el navegador, para que no se pierda al cerrar la página.
 - Enlaza a las revistas digitales y a la tienda online de la consultora.
 - Muestra primero los productos con entrega inmediata, con las unidades que quedan.
+- Lee ese stock de una planilla de Google: la consultora anota una venta y la página se actualiza sola. Si la planilla no responde, usa una lista de respaldo.
 - Calcula las cuotas sin interés según el total del pedido.
 - Puede avisar cuando un ciclo terminó, para no mostrar precios viejos.
 
@@ -29,6 +30,7 @@ Un folleto digital pensado para el celular, que se abre desde el link de su Inst
 
 - HTML, CSS y JavaScript, sin frameworks
 - `localStorage` para guardar el pedido
+- `fetch` para leer el stock de una hoja de Google publicada como CSV
 - Git y GitHub Pages para publicar
 
 ## Cómo está organizado
@@ -49,7 +51,7 @@ Los ciclos los define la marca y pueden durar 15 días o un mes.
 2. Reemplazar los productos por las rebajas nuevas. Con `antes` y `precio`, el descuento se calcula solo.
 3. Subir las fotos nuevas a `img`: cuadradas (600 x 600), en `.jpg` y sin repetir nombres.
 4. Cambiar el `AVISO` y su fecha.
-5. Revisar `STOCK`: los productos que la consultora ya tiene, con su precio y sus unidades. Si está vacío, la sección no se ve.
+5. La entrega inmediata no se toca acá: los precios y las unidades salen de la planilla (`LINK_STOCK`). `STOCK` es la lista de respaldo y conviene ponerla al día en cada ciclo.
 6. Hacer un pedido de prueba desde el celular.
 
 ## Autor

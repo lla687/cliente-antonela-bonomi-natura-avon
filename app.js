@@ -47,10 +47,23 @@ if (CICLO_HASTA && new Date() > new Date(CICLO_HASTA + "T23:59:59")) {
 // ---------- PRODUCTOS ----------
 // Cada producto lleva un id. Los de stock empiezan con "stock-", así el mismo
 // perfume puede estar en las dos listas sin mezclarse
-const enStock = STOCK.filter(p => p.unidades > 0);
-for (const p of enStock) p.id = "stock-" + p.img;
+let enStock = [];
+let TODOS = [];
 for (const p of PRODUCTOS) p.id = p.img;
-const TODOS = [...enStock, ...PRODUCTOS];
+
+// Pone en la página la lista de entrega inmediata
+function usarStock(lista) {
+  enStock = lista.filter(p => p.unidades > 0);
+  for (const p of enStock) p.id = "stock-" + p.img;
+  TODOS = [...enStock, ...PRODUCTOS];
+
+  // Si se agotó la categoría que estaba mirando, vuelve a "todos"
+  if (!enStock.some(p => p.categoria === filtroStock)) filtroStock = "todos";
+
+  mostrarFiltros();
+  mostrarProductos();
+  mostrarPedido();
+}
 
 // ---------- PEDIDO ----------
 // El pedido guarda la cantidad de cada producto. Ejemplo: { kaiak: 2, luna: 1 }
@@ -83,8 +96,11 @@ function subtotal(producto, cantidad) {
 }
 
 // Si el cliente guardó más unidades de las que quedan, se ajusta
-for (const p of enStock) {
-  if (pedido[p.id] > p.unidades) pedido[p.id] = p.unidades;
+function ajustarPedido() {
+  for (const p of enStock) {
+    if (pedido[p.id] > p.unidades) pedido[p.id] = p.unidades;
+  }
+  guardarPedido();
 }
 
 function cambiarCantidad(id, cuanto) {
@@ -139,7 +155,6 @@ let filtro = "todos";
 let filtroStock = "todos";
 const categorias = new Set(PRODUCTOS.map(p => p.categoria)); // Set saca los repetidos
 const FILTROS = ["todos", "Natura", "Avon", ...categorias];
-const FILTROS_STOCK = ["todos", ...new Set(enStock.map(p => p.categoria))];
 
 function botonesFiltro(lista, elegido) {
   return lista.map(f =>
@@ -148,6 +163,7 @@ function botonesFiltro(lista, elegido) {
 }
 
 function mostrarFiltros() {
+  const FILTROS_STOCK = ["todos", ...new Set(enStock.map(p => p.categoria))];
   buscar("filtros").innerHTML = botonesFiltro(FILTROS, filtro);
   buscar("filtros-stock").innerHTML = botonesFiltro(FILTROS_STOCK, filtroStock);
 }
@@ -249,7 +265,49 @@ buscar("ver-todo").addEventListener("click", () => {
   mostrarProductos();
 });
 
+// ---------- STOCK DE LA PLANILLA ----------
+// "$40.000" -> 40000
+function numero(texto) {
+  return Number(texto.split(",")[0].replace(/\D/g, ""));
+}
+
+// Separa un renglón por comas, sin cortar los textos entre comillas
+function separar(renglon) {
+  const celdas = renglon.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
+  return celdas.map(c => c.replace(/^"|"$/g, "").replaceAll('""', '"'));
+}
+
+// Convierte el texto de la planilla en una lista igual a STOCK
+function leerPlanilla(texto) {
+  const renglones = texto.split(/\r?\n/).map(separar);
+  const titulos = renglones.shift(); // el primer renglón: nombre, detalle, marca...
+  const lista = [];
+
+  for (const celdas of renglones) {
+    const p = {};
+    titulos.forEach((titulo, i) => p[titulo] = celdas[i] || "");
+    if (!p.nombre || !p.img) continue; // renglón vacío o producto sin foto
+    p.precio = numero(p.precio);
+    p.antes = numero(p.antes);
+    p.unidades = numero(p.unidades);
+    lista.push(p);
+  }
+  return lista;
+}
+
+async function traerStock() {
+  try {
+    const respuesta = await fetch(LINK_STOCK);
+    const lista = leerPlanilla(await respuesta.text());
+    if (respuesta.ok && lista.length > 0) usarStock(lista);
+  } catch (error) {
+    // Si la planilla no responde, queda la lista de respaldo
+  }
+  ajustarPedido();
+  mostrarProductos();
+  mostrarPedido();
+}
+
 // ---------- ARRANQUE ----------
-mostrarFiltros();
-mostrarProductos();
-mostrarPedido();
+usarStock(STOCK); // muestra enseguida la lista de respaldo
+traerStock();     // y la reemplaza con lo que dice la planilla

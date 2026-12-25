@@ -16,6 +16,10 @@ const WHATSAPP = "5493487658332";
 const LINK_TIENDA = "https://www.naturacosmeticos.com.ar/consultoria/antonelabonomi";
 const LINK_INSTAGRAM = "https://www.instagram.com/anto.naturayavon/";
 
+// Hoja "Web" de la planilla de Anto. De acá salen los productos de entrega inmediata.
+// Es la única hoja pública: solo tiene productos, precios y unidades
+const LINK_STOCK = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTO_1oSTyBnY9jiB7YLYkcfydOwKfrXWJG1_SK0E8L-m7eiZTLlqV_gS5IZe2mRo3Z4IIfDg5UdDkbp/pub?gid=172062717&single=true&output=csv";
+
 // Links de las revistas: cambian en cada ciclo
 const LINK_NATURA = "https://short.natura.com/zLK0kbG";
 const LINK_AVON = "https://encurtador.naturaavon.com/v1l8G-m";
@@ -29,11 +33,12 @@ const AVISO = {
 };
 
 // ---------- ENTREGA INMEDIATA ----------
-// Lo que la clienta ya tiene en su casa. Si la lista está vacía, la sección no se ve.
+// Lo que la clienta ya tiene en su casa. La página lo lee de la planilla (LINK_STOCK).
+// Esta lista es la copia de respaldo: se ve mientras carga la planilla o si no responde.
+// Para cambiar un precio o las unidades, hacelo en la planilla, no acá.
 // Es igual a un producto común, más "unidades": cuántas quedan.
 // La categoria arma los botones de la sección: perfumes, cuerpo, maquillaje, rostro, cabello, solares, desodorantes.
 // Los primeros 6 se ven siempre. El resto aparece al tocar "ver todo".
-// Cuando se vende el último, borrá el renglón o poné unidades: 0
 // Ejemplo:
 //   { nombre: "Luna clásico", detalle: "Eau de toilette 75 ml", marca: "Natura", categoria: "perfumes", precio: 50000, antes: 78100, unidades: 2, img: "luna" },
 const STOCK = [
