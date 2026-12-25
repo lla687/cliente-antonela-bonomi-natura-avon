@@ -136,13 +136,20 @@ function mostrarPedido() {
 
 // ---------- FILTROS ----------
 let filtro = "todos";
+let filtroStock = "todos";
 const categorias = new Set(PRODUCTOS.map(p => p.categoria)); // Set saca los repetidos
 const FILTROS = ["todos", "Natura", "Avon", ...categorias];
+const FILTROS_STOCK = ["todos", ...new Set(enStock.map(p => p.categoria))];
+
+function botonesFiltro(lista, elegido) {
+  return lista.map(f =>
+    `<button data-filtro="${f}" aria-pressed="${f === elegido}">${f}</button>`
+  ).join("");
+}
 
 function mostrarFiltros() {
-  buscar("filtros").innerHTML = FILTROS.map(f =>
-    `<button data-filtro="${f}" aria-pressed="${f === filtro}">${f}</button>`
-  ).join("");
+  buscar("filtros").innerHTML = botonesFiltro(FILTROS, filtro);
+  buscar("filtros-stock").innerHTML = botonesFiltro(FILTROS_STOCK, filtroStock);
 }
 
 // ---------- TARJETAS ----------
@@ -201,9 +208,12 @@ function mostrarProductos() {
   const lista = PRODUCTOS.filter(p => filtro === "todos" || p.marca === filtro || p.categoria === filtro);
   buscar("grilla").innerHTML = lista.map(tarjeta).join("");
 
-  const visibles = verTodo ? enStock : enStock.slice(0, 6);
+  // En "todos" se ven 6 hasta que tocan "ver todo". En una categoría se ve completa
+  const listaStock = enStock.filter(p => filtroStock === "todos" || p.categoria === filtroStock);
+  const cortar = filtroStock === "todos" && !verTodo;
+  const visibles = cortar ? listaStock.slice(0, 6) : listaStock;
   buscar("grilla-stock").innerHTML = visibles.map(tarjeta).join("");
-  buscar("ver-todo").hidden = visibles.length === enStock.length;
+  buscar("ver-todo").hidden = visibles.length === listaStock.length;
   buscar("ver-todo").textContent = "ver todo lo que tengo (" + enStock.length + ")";
   buscar("stock").hidden = enStock.length === 0;
   buscar("por-encargo").hidden = enStock.length === 0;
@@ -214,6 +224,14 @@ buscar("filtros").addEventListener("click", evento => {
   const boton = evento.target.closest("button");
   if (!boton) return;
   filtro = boton.dataset.filtro;
+  mostrarFiltros();
+  mostrarProductos();
+});
+
+buscar("filtros-stock").addEventListener("click", evento => {
+  const boton = evento.target.closest("button");
+  if (!boton) return;
+  filtroStock = boton.dataset.filtro;
   mostrarFiltros();
   mostrarProductos();
 });
