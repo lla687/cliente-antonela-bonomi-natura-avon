@@ -31,14 +31,14 @@ const AVISO = {
 // ---------- ENTREGA INMEDIATA ----------
 // Lo que la clienta ya tiene en su casa. Si la lista está vacía, la sección no se ve.
 // Es igual a un producto común, más "unidades": cuántas quedan.
-// La categoria arma los botones de la sección: perfumes, cuerpo, maquillaje, rostro, cabello, solares.
+// La categoria arma los botones de la sección: perfumes, cuerpo, maquillaje, rostro, cabello, solares, desodorantes.
 // Los primeros 6 se ven siempre. El resto aparece al tocar "ver todo".
 // Cuando se vende el último, borrá el renglón o poné unidades: 0
 // Ejemplo:
 //   { nombre: "Luna clásico", detalle: "Eau de toilette 75 ml", marca: "Natura", categoria: "perfumes", precio: 50000, antes: 78100, unidades: 2, img: "luna" },
 const STOCK = [
   { nombre: "Kaiak urbe", detalle: "masculino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 40000, antes: 66200, unidades: 1, img: "stock/kaiak-urbe" },
-  { nombre: "Essencial Oud", detalle: "femenino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 75000, antes: 107800, unidades: 1, img: "stock/essencial-oud" },
+  { nombre: "Essencial Oud", detalle: "femenino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 75000, antes: 107800, unidades: 2, img: "stock/essencial-oud" },
   { nombre: "Essencial Mirra", detalle: "masculino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 60000, antes: 107800, unidades: 1, img: "stock/essencial-mirra" },
   { nombre: "Luna Nuit", detalle: "femenino, 75 ml", marca: "Natura", categoria: "perfumes", precio: 49000, antes: 78100, unidades: 1, img: "stock/luna-nuit" },
   { nombre: "Kaiak aventura", detalle: "masculino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 40000, antes: 66200, unidades: 2, img: "stock/kaiak-aventura" },
@@ -55,6 +55,9 @@ const STOCK = [
   { nombre: "Caja Kaiak clásico masculino", detalle: "mini 25 ml + shampoo 50 ml + gel 2 en 1 50 g", marca: "Natura", categoria: "perfumes", precio: 23000, unidades: 1, img: "stock/kaiak-viaje" },
   { nombre: "Mini Kaiak clásico", detalle: "femenino, 25 ml", marca: "Natura", categoria: "perfumes", precio: 18000, unidades: 2, img: "stock/kaiak-mini" },
   { nombre: "Exclusive", detalle: "masculino, eau de toilette", marca: "Avon", categoria: "perfumes", precio: 18000, antes: 56500, unidades: 1, img: "stock/avon-exclusive" },
+  { nombre: "Mini Essencial Sentir", detalle: "masculino, 25 ml", marca: "Natura", categoria: "perfumes", precio: 23000, antes: 26950, unidades: 1, img: "stock/mini-sentir" },
+  { nombre: "Repuesto Essencial Oud", detalle: "masculino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 50000, antes: 86200, unidades: 1, img: "stock/repuesto-oud" },
+  { nombre: "Repuesto Ekos frescor maracuyá", detalle: "eau de toilette, 150 ml", marca: "Natura", categoria: "perfumes", precio: 28000, antes: 38400, unidades: 1, img: "stock/repuesto-maracuya" },
   { nombre: "Body splash frambuesa y pimienta rosa", detalle: "Tododia, 200 ml", marca: "Natura", categoria: "cuerpo", precio: 26000, antes: 33100, unidades: 1, img: "stock/splash-frambuesa" },
   { nombre: "Body splash té de manzanilla y lavanda", detalle: "Tododia, 200 ml", marca: "Natura", categoria: "cuerpo", precio: 26000, antes: 33100, unidades: 1, img: "stock/splash-manzanilla" },
   { nombre: "Crema pera y flor de loto", detalle: "Tododia, 400 ml", marca: "Natura", categoria: "cuerpo", precio: 16000, antes: 22400, unidades: 1, img: "stock/crema-pera" },
@@ -69,10 +72,17 @@ const STOCK = [
   { nombre: "Body splash mora y flor de durazno", detalle: "Tododia, 200 ml", marca: "Natura", categoria: "cuerpo", precio: 26000, antes: 33100, unidades: 1, img: "stock/splash-mora-durazno" },
   { nombre: "Crema mora y flor de durazno", detalle: "Tododia, 400 ml", marca: "Natura", categoria: "cuerpo", precio: 16000, antes: 22400, unidades: 1, img: "stock/crema-mora-durazno" },
   { nombre: "Jabones mora y flor de durazno", detalle: "Tododia, 5 unidades", marca: "Natura", categoria: "cuerpo", precio: 14000, antes: 16200, unidades: 1, img: "stock/jabones-mora-durazno" },
-  { nombre: "Desodorante roll on mora y flor de durazno", detalle: "Tododia, 70 ml", marca: "Natura", categoria: "cuerpo", precio: 6000, antes: 7300, unidades: 1, img: "stock/rollon-mora-durazno" },
   { nombre: "Crema de noche té de manzanilla y lavanda", detalle: "Tododia, 400 ml", marca: "Natura", categoria: "cuerpo", precio: 16000, antes: 22400, unidades: 1, img: "stock/crema-manzanilla" },
   { nombre: "Body splash mora roja y jabuticaba", detalle: "Tododia, 200 ml", marca: "Natura", categoria: "cuerpo", precio: 26000, antes: 33100, unidades: 1, img: "stock/splash-mora" },
   { nombre: "Crema nuez pecán y cacao", detalle: "Tododia, 80 ml", marca: "Natura", categoria: "cuerpo", precio: 9000, unidades: 2, img: "stock/crema-pecan" },
+  { nombre: "Caja de 4 jabones corazón", detalle: "Tododia, edición especial, ideal para regalar", marca: "Natura", categoria: "cuerpo", precio: 11000, unidades: 1, img: "stock/jabones-corazon" },
+  { nombre: "Jabones Ekos exfoliantes y refrescantes", detalle: "4 de 100 g", marca: "Natura", categoria: "cuerpo", precio: 18000, antes: 23000, unidades: 1, img: "stock/jabones-ekos" },
+  { nombre: "Jabones Mamá y Bebé", detalle: "5 de 100 g", marca: "Natura", categoria: "cuerpo", precio: 17000, antes: 21600, unidades: 1, img: "stock/jabones-bebe" },
+  { nombre: "Jabón exfoliante mora roja y jabuticaba", detalle: "Tododia, líquido, 100 g", marca: "Natura", categoria: "cuerpo", precio: 9000, unidades: 1, img: "stock/exfoliante-mora" },
+  { nombre: "Crema de manos pitanga", detalle: "Ekos, 75 g", marca: "Natura", categoria: "cuerpo", precio: 11000, antes: 15500, unidades: 1, img: "stock/manos-pitanga" },
+  { nombre: "Crema de manos flor de manzana", detalle: "Tododia, 50 ml", marca: "Natura", categoria: "cuerpo", precio: 8000, antes: 11000, unidades: 1, img: "stock/manos-manzana" },
+  { nombre: "Crema de manos cereza y avellana", detalle: "Tododia, 50 ml", marca: "Natura", categoria: "cuerpo", precio: 8000, antes: 11000, unidades: 1, img: "stock/manos-cereza" },
+  { nombre: "Crema de manos lichi y aloe vera", detalle: "Avon Care, 75 g", marca: "Avon", categoria: "cuerpo", precio: 5500, unidades: 1, img: "stock/manos-lichi" },
   { nombre: "Base sérum Nude Me", detalle: "Una, 30 ml, tono 24F", marca: "Natura", categoria: "maquillaje", precio: 42000, antes: 62300, unidades: 1, img: "stock/nude-me" },
   { nombre: "Base líquida Power Stay", detalle: "30 ml, tono 140 Q", marca: "Avon", categoria: "maquillaje", precio: 16000, antes: 39400, unidades: 1, img: "stock/base-power-stay" },
   { nombre: "Máscara de volumen para pestañas", detalle: "Make Up + Care, 10 ml", marca: "Avon", categoria: "maquillaje", precio: 18000, antes: 39900, unidades: 2, img: "stock/mascara-volumen" },
@@ -112,6 +122,18 @@ const STOCK = [
   { nombre: "Protector solar facial FPS 50", detalle: "Natura Solar, piel normal a seca, 50 ml", marca: "Natura", categoria: "solares", precio: 22000, antes: 29800, unidades: 3, img: "stock/solar-facial-50" },
   { nombre: "Protector solar facial FPS 30", detalle: "Anew, extra mate para piel oleosa, 40 g", marca: "Avon", categoria: "solares", precio: 18000, antes: 31000, unidades: 1, img: "stock/solar-anew-30" },
   { nombre: "Protector solar para niños FPS 50", detalle: "Avon Care Sun+ Kids, 120 ml", marca: "Avon", categoria: "solares", precio: 15100, unidades: 1, img: "stock/solar-kids" },
+  { nombre: "Roll on avellana y casis", detalle: "Tododia, 70 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 3, img: "stock/deo-avellana" },
+  { nombre: "Roll on erva doce", detalle: "70 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 3, img: "stock/deo-erva-doce" },
+  { nombre: "Roll on sin perfume", detalle: "Tododia, 70 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 2, img: "stock/deo-sin-perfume" },
+  { nombre: "Roll on mora y flor de durazno", detalle: "Tododia, 70 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 1, img: "stock/rollon-mora-durazno" },
+  { nombre: "Roll on cero aluminio", detalle: "Tododia, 70 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 2, img: "stock/deo-zero" },
+  { nombre: "Roll on Kaiak clásico", detalle: "femenino, 75 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 2, img: "stock/deo-kaiak-fem" },
+  { nombre: "Roll on Kaiak aventura", detalle: "masculino, 75 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 1, img: "stock/deo-kaiak-aventura" },
+  { nombre: "Roll on Homem clásico", detalle: "masculino, 75 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 2, img: "stock/deo-homem" },
+  { nombre: "Roll on Homem sin perfume", detalle: "masculino, 75 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 1, img: "stock/deo-homem-sin" },
+  { nombre: "Desodorante en crema erva doce", detalle: "80 g", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 1, img: "stock/deo-crema-erva" },
+  { nombre: "Desodorante en crema mango rosa y coco", detalle: "Tododia, 50 g", marca: "Natura", categoria: "desodorantes", precio: 5500, antes: 5800, unidades: 2, img: "stock/deo-crema-mango" },
+  { nombre: "Spray corporal Kaiak clásico", detalle: "femenino, 100 ml", marca: "Natura", categoria: "desodorantes", precio: 14000, antes: 16700, unidades: 1, img: "stock/deo-spray-kaiak" },
 ];
 
 // ---------- OFERTAS DEL CICLO (por encargo) ----------
