@@ -195,11 +195,16 @@ function tarjeta(p) {
     </article>`;
 }
 
+let verTodo = false; // cambia a true al tocar "ver todo"
+
 function mostrarProductos() {
   const lista = PRODUCTOS.filter(p => filtro === "todos" || p.marca === filtro || p.categoria === filtro);
   buscar("grilla").innerHTML = lista.map(tarjeta).join("");
 
-  buscar("grilla-stock").innerHTML = enStock.map(tarjeta).join("");
+  const visibles = verTodo ? enStock : enStock.slice(0, 6);
+  buscar("grilla-stock").innerHTML = visibles.map(tarjeta).join("");
+  buscar("ver-todo").hidden = visibles.length === enStock.length;
+  buscar("ver-todo").textContent = "ver todo lo que tengo (" + enStock.length + ")";
   buscar("stock").hidden = enStock.length === 0;
   buscar("por-encargo").hidden = enStock.length === 0;
 }
@@ -221,6 +226,10 @@ function clicEnTarjeta(evento) {
 }
 buscar("grilla").addEventListener("click", clicEnTarjeta);
 buscar("grilla-stock").addEventListener("click", clicEnTarjeta);
+buscar("ver-todo").addEventListener("click", () => {
+  verTodo = true;
+  mostrarProductos();
+});
 
 // ---------- ARRANQUE ----------
 mostrarFiltros();

@@ -31,10 +31,32 @@ const AVISO = {
 // ---------- ENTREGA INMEDIATA ----------
 // Lo que la clienta ya tiene en su casa. Si la lista está vacía, la sección no se ve.
 // Es igual a un producto común, más "unidades": cuántas quedan.
+// Los primeros 6 se ven siempre. El resto aparece al tocar "ver todo".
 // Cuando se vende el último, borrá el renglón o poné unidades: 0
 // Ejemplo:
 //   { nombre: "Luna clásico", detalle: "Eau de toilette 75 ml", marca: "Natura", precio: 50000, antes: 78100, unidades: 2, img: "luna" },
 const STOCK = [
+  { nombre: "Kaiak urbe", detalle: "masculino, 100 ml", marca: "Natura", precio: 40000, antes: 66200, unidades: 1, img: "stock/kaiak-urbe" },
+  { nombre: "Essencial Oud", detalle: "femenino, 100 ml", marca: "Natura", precio: 75000, antes: 107800, unidades: 1, img: "stock/essencial-oud" },
+  { nombre: "Essencial Mirra", detalle: "masculino, 100 ml", marca: "Natura", precio: 60000, antes: 107800, unidades: 1, img: "stock/essencial-mirra" },
+  { nombre: "Luna Nuit", detalle: "femenino, 75 ml", marca: "Natura", precio: 49000, antes: 78100, unidades: 1, img: "stock/luna-nuit" },
+  { nombre: "Kaiak aventura", detalle: "masculino, 100 ml", marca: "Natura", precio: 40000, antes: 66200, unidades: 2, img: "stock/kaiak-aventura" },
+  { nombre: "Body splash mango rosa y agua de coco", detalle: "Tododia, 200 ml", marca: "Natura", precio: 26000, antes: 33100, unidades: 3, img: "stock/splash-mango" },
+  { nombre: "Kaiak clásico", detalle: "femenino, 100 ml", marca: "Natura", precio: 45000, antes: 66200, unidades: 2, img: "stock/kaiak-clasico-fem" },
+  { nombre: "Kaiak aventura", detalle: "femenino, 100 ml", marca: "Natura", precio: 44000, antes: 66200, unidades: 1, img: "stock/kaiak-aventura-fem" },
+  { nombre: "Essencial Safrán", detalle: "masculino, 100 ml", marca: "Natura", precio: 70000, antes: 107800, unidades: 1, img: "stock/essencial-safran" },
+  { nombre: "Luna Atitude", detalle: "femenino, 50 ml", marca: "Natura", precio: 55000, antes: 81900, unidades: 1, img: "stock/luna-atitude" },
+  { nombre: "Homem clásico", detalle: "masculino, 100 ml", marca: "Natura", precio: 51000, antes: 75000, unidades: 1, img: "stock/homem" },
+  { nombre: "Humor transforma", detalle: "unisex, 75 ml", marca: "Natura", precio: 38000, antes: 63600, unidades: 1, img: "stock/humor-transforma" },
+  { nombre: "Humor a dois", detalle: "masculino, 75 ml", marca: "Natura", precio: 40000, antes: 63600, unidades: 1, img: "stock/humor-dois" },
+  { nombre: "Meu primeiro Humor", detalle: "femenino, 75 ml", marca: "Natura", precio: 44000, antes: 63600, unidades: 1, img: "stock/humor-primeiro" },
+  { nombre: "Body splash frambuesa y pimienta rosa", detalle: "Tododia, 200 ml", marca: "Natura", precio: 26000, antes: 33100, unidades: 1, img: "stock/splash-frambuesa" },
+  { nombre: "Body splash té de manzanilla y lavanda", detalle: "Tododia, 200 ml", marca: "Natura", precio: 26000, antes: 33100, unidades: 1, img: "stock/splash-manzanilla" },
+  { nombre: "Crema pera y flor de loto", detalle: "Tododia, 400 ml", marca: "Natura", precio: 16000, antes: 22400, unidades: 1, img: "stock/crema-pera" },
+  { nombre: "Crema en gel mango rosa y agua de coco", detalle: "Tododia, 250 g", marca: "Natura", precio: 18000, antes: 22400, unidades: 1, img: "stock/gel-mango" },
+  { nombre: "Repuesto crema frambuesa y pimienta rosa", detalle: "Tododia, 400 ml", marca: "Natura", precio: 13500, antes: 17000, unidades: 5, img: "stock/repuesto-frambuesa" },
+  { nombre: "Jabones mango rosa y agua de coco", detalle: "Tododia, 5 de 90 g", marca: "Natura", precio: 13000, antes: 16200, unidades: 1, img: "stock/jabones-mango" },
+  { nombre: "Jabones frambuesa y pimienta rosa", detalle: "Tododia, 5 de 90 g", marca: "Natura", precio: 13000, antes: 16200, unidades: 1, img: "stock/jabones-frambuesa" },
 ];
 
 // ---------- OFERTAS DEL CICLO (por encargo) ----------

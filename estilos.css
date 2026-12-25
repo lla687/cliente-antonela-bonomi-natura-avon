@@ -82,6 +82,7 @@ article small.Avon { color: var(--rosa-avon); }
 .stock { background: var(--durazno); padding: 32px 0; }
 .stock .grilla { margin-top: 18px; }
 .stock article { padding: 10px; border-radius: 26px; background: white; }
+.ver-todo { display: flex; margin: 22px auto 0; }
 .cantidad button:disabled { opacity: .35; cursor: default; }
 
 /* Revistas */
