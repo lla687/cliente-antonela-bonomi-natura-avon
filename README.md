@@ -19,7 +19,7 @@ Un folleto digital pensado para el celular, que se abre desde el link de su Inst
 - Muestra las ofertas del ciclo, con filtros por marca y categoría.
 - Calcula solo el porcentaje de descuento, las promos 2x1 y los precios por cantidad.
 - Arma el mensaje de WhatsApp con los productos, las cantidades y el total.
-- Guarda el pedido en el navegador, para que no se pierda al cerrar la página.
+- Guarda el pedido en el navegador, para que no se pierda al cerrar la página, y permite vaciarlo con dos toques.
 - Enlaza a las revistas digitales y a la tienda online de la consultora.
 - Muestra primero los productos con entrega inmediata, con las unidades que quedan.
 - Lee ese stock de una planilla de Google: la consultora anota una venta y la página se actualiza sola. Si la planilla no responde, usa una lista de respaldo.

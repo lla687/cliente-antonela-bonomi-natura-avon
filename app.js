@@ -308,6 +308,24 @@ async function traerStock() {
   mostrarPedido();
 }
 
+// ---------- VACIAR EL PEDIDO ----------
+// El primer toque pregunta "¿seguro?" y el segundo borra. A los 4 segundos se cancela solo
+buscar("pedido-vaciar").addEventListener("click", () => {
+  const boton = buscar("pedido-vaciar");
+
+  if (boton.textContent === "vaciar") {
+    boton.textContent = "¿seguro?";
+    setTimeout(() => boton.textContent = "vaciar", 4000);
+    return;
+  }
+
+  pedido = {};
+  boton.textContent = "vaciar";
+  guardarPedido();
+  mostrarProductos();
+  mostrarPedido();
+});
+
 // ---------- ARRANQUE ----------
 usarStock(STOCK); // muestra enseguida la lista de respaldo
 traerStock();     // y la reemplaza con lo que dice la planilla

@@ -120,6 +120,15 @@ footer a { display: inline-block; padding: 10px; color: var(--naranja-oscuro); f
 .pedido { position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 520px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 7px 7px 20px; border-radius: 99px; background: var(--texto); color: white; font-weight: 700; box-shadow: 0 6px 20px #0005; }
 .pedido .boton { flex: none; }
 .pedido small { display: block; font-size: 13px; font-weight: 400; }
+.vaciar { flex: none; min-width: 66px; min-height: 44px; margin-left: auto; padding: 0; border: 0; background: none; color: white; font: inherit; font-size: 14px; font-weight: 400; text-decoration: underline; cursor: pointer; }
+
+/* En el celular, la barra del pedido va en dos renglones */
+@media (max-width: 480px) {
+  body { padding-bottom: 136px; }
+  .pedido { flex-wrap: wrap; gap: 4px 10px; padding: 8px 12px 12px; border-radius: 22px; }
+  .pedido > div { flex: 1; padding-left: 6px; }
+  .pedido .boton { width: 100%; }
+}
 
 /* Pantallas más grandes */
 @media (min-width: 700px) {
