@@ -4,11 +4,12 @@ const CICLO = "ciclo 1 · 2027";
 
 // Último día del ciclo (año-mes-día). Al día siguiente la página avisa sola
 // que los precios pueden haber cambiado. Si lo dejás vacío "", no avisa.
-const CICLO_HASTA = "";
+const CICLO_HASTA = "2026-12-29";
 
-// Cómo se nombran las cuotas de Natura Pay. Si en un ciclo no hay promo,
-// cambialo por "cuotas" y se actualiza en toda la página.
-const CUOTAS = "3 cuotas sin interés";
+// Cuotas sin interés de Natura Pay (promo de la marca, vigente hasta el ciclo 3)
+// Desde TRES_CUOTAS_DESDE son 3 cuotas. Si el pedido es menor, son 2.
+const CUOTAS = "hasta 3 cuotas sin interés";
+const TRES_CUOTAS_DESDE = 80000;
 
 // Links fijos
 const WHATSAPP = "5493487658332";
@@ -22,11 +23,21 @@ const LINK_CASA = "https://encurtador.naturaavon.com/zBT1-1z";
 
 // Aviso de arriba. "hasta" es el último día que se muestra (año-mes-día)
 const AVISO = {
-  texto: "llegan los Reyes: mirá los regalos para chicos",
+  texto: "Reyes: pedí tus regalos hasta el 29/12",
   link: LINK_CASA,
-  hasta: "2027-01-05"
+  hasta: "2026-12-29"
 };
 
+// ---------- ENTREGA INMEDIATA ----------
+// Lo que la clienta ya tiene en su casa. Si la lista está vacía, la sección no se ve.
+// Es igual a un producto común, más "unidades": cuántas quedan.
+// Cuando se vende el último, borrá el renglón o poné unidades: 0
+// Ejemplo:
+//   { nombre: "Luna clásico", detalle: "Eau de toilette 75 ml", marca: "Natura", precio: 50000, antes: 78100, unidades: 2, img: "luna" },
+const STOCK = [
+];
+
+// ---------- OFERTAS DEL CICLO (por encargo) ----------
 // Cada producto necesita: nombre, detalle, marca, categoria, precio, img (la foto, sin .jpg)
 // Opcionales:
 //   antes:   precio sin descuento

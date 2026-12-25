@@ -78,6 +78,12 @@ article small.Avon { color: var(--rosa-avon); }
 .cantidad { display: flex; align-items: center; justify-content: space-between; border-radius: 99px; background: var(--durazno); }
 .cantidad button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--naranja); color: black; font: 700 22px Roboto, sans-serif; cursor: pointer; }
 
+/* Entrega inmediata */
+.stock { background: var(--durazno); padding: 32px 0; }
+.stock .grilla { margin-top: 18px; }
+.stock article { padding: 10px; border-radius: 26px; background: white; }
+.cantidad button:disabled { opacity: .35; cursor: default; }
+
 /* Revistas */
 .fondo-gris { background: var(--gris-fondo); }
 .revistas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
@@ -110,6 +116,7 @@ footer a { display: inline-block; padding: 10px; color: var(--naranja-oscuro); f
 /* Barra del pedido */
 .pedido { position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 520px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 7px 7px 20px; border-radius: 99px; background: var(--texto); color: white; font-weight: 700; box-shadow: 0 6px 20px #0005; }
 .pedido .boton { flex: none; }
+.pedido small { display: block; font-size: 13px; font-weight: 400; }
 
 /* Pantallas más grandes */
 @media (min-width: 700px) {
