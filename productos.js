@@ -46,10 +46,10 @@ const STOCK = [
   { nombre: "Essencial Oud", detalle: "femenino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 75000, antes: 107800, unidades: 2, img: "stock/essencial-oud" },
   { nombre: "Essencial Mirra", detalle: "masculino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 60000, antes: 107800, unidades: 1, img: "stock/essencial-mirra" },
   { nombre: "Luna Nuit", detalle: "femenino, 75 ml", marca: "Natura", categoria: "perfumes", precio: 49000, antes: 78100, unidades: 1, img: "stock/luna-nuit" },
-  { nombre: "Kaiak aventura", detalle: "masculino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 40000, antes: 66200, unidades: 2, img: "stock/kaiak-aventura" },
+  { nombre: "Kaiak aventura (masculino)", detalle: "masculino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 40000, antes: 66200, unidades: 1, img: "stock/kaiak-aventura" },
   { nombre: "Body splash mango rosa y agua de coco", detalle: "Tododia, 200 ml", marca: "Natura", categoria: "cuerpo", precio: 26000, antes: 33100, unidades: 3, img: "stock/splash-mango" },
-  { nombre: "Kaiak clásico", detalle: "femenino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 45000, antes: 66200, unidades: 2, img: "stock/kaiak-clasico-fem" },
-  { nombre: "Kaiak aventura", detalle: "femenino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 44000, antes: 66200, unidades: 1, img: "stock/kaiak-aventura-fem" },
+  { nombre: "Kaiak clásico (femenino)", detalle: "femenino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 45000, antes: 66200, unidades: 2, img: "stock/kaiak-clasico-fem" },
+  { nombre: "Kaiak aventura (femenino)", detalle: "femenino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 44000, antes: 66200, unidades: 1, img: "stock/kaiak-aventura-fem" },
   { nombre: "Essencial Safrán", detalle: "masculino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 70000, antes: 107800, unidades: 1, img: "stock/essencial-safran" },
   { nombre: "Luna Atitude", detalle: "femenino, 50 ml", marca: "Natura", categoria: "perfumes", precio: 55000, antes: 81900, unidades: 1, img: "stock/luna-atitude" },
   { nombre: "Homem clásico", detalle: "masculino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 51000, antes: 75000, unidades: 1, img: "stock/homem" },
@@ -144,6 +144,7 @@ const STOCK = [
   { nombre: "Desodorante en crema erva doce", detalle: "80 g", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 1, img: "stock/deo-crema-erva" },
   { nombre: "Desodorante en crema mango rosa y coco", detalle: "Tododia, 50 g", marca: "Natura", categoria: "desodorantes", precio: 5500, antes: 5800, unidades: 2, img: "stock/deo-crema-mango" },
   { nombre: "Spray corporal Kaiak clásico", detalle: "femenino, 100 ml", marca: "Natura", categoria: "desodorantes", precio: 14000, antes: 16700, unidades: 1, img: "stock/deo-spray-kaiak" },
+  { nombre: "Kaiak clásico (masculino)", detalle: "masculino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 44000, antes: 66200, unidades: 1, img: "stock/kaiak-clasico-masc" }
 ];
 
 // ---------- OFERTAS DEL CICLO (por encargo) ----------
