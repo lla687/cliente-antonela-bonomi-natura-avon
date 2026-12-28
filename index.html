@@ -13,25 +13,23 @@
 <meta property="og:url" content="https://lla687.github.io/cliente-antonela-bonomi-natura-avon/">
 
 <link rel="icon" href="anto.jpg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Roboto:wght@300;400;500;700&display=swap">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
 <!-- PORTADA -->
-<header class="portada">
+<header class="portada brillos">
   <div class="ancho">
+    <img src="anto-portada.webp" alt="Anto, consultora de Natura y Avon, con perfumes y un regalo" width="900" height="738">
     <div class="presentacion">
-      <div>
-        <p>hola, soy Anto</p>
-        <h1>tu consultora Natura y Avon</h1>
-        <p class="nivel">★ consultora nivel Oro</p>
+      <h1>hola, soy <span class="cursiva">Anto</span></h1>
+      <p class="etiqueta">tu consultora Natura y Avon</p>
+      <p class="nivel">★ nivel Oro</p>
+      <div class="botones">
+        <a class="boton blanco" id="link-whatsapp" href="#">consultame por WhatsApp</a>
+        <a class="boton linea" id="link-tienda" href="#">comprar en mi tienda Natura</a>
       </div>
-      <img src="anto.jpg" alt="Anto, consultora de Natura y Avon" width="480" height="480">
-    </div>
-    <div class="botones">
-      <a class="boton naranja" id="link-whatsapp" href="#">consultame por WhatsApp</a>
-      <a class="boton blanco" id="link-tienda" href="#">comprar en mi tienda Natura</a>
     </div>
   </div>
 </header>
@@ -42,7 +40,7 @@
 <!-- ENTREGA INMEDIATA: sale de la planilla de Anto (ver LINK_STOCK en productos.js) -->
 <section class="stock" id="stock" hidden>
   <div class="ancho">
-    <h2>entrega inmediata</h2>
+    <h2>entrega <span class="cursiva">inmediata</span></h2>
     <p>Ya los tengo conmigo. Me escribís, coordinamos y son tuyos.</p>
     <div class="filtros" id="filtros-stock"></div>
     <div class="grilla" id="grilla-stock"></div>
@@ -52,7 +50,7 @@
 
 <!-- PRODUCTOS POR ENCARGO -->
 <main class="ancho" id="productos">
-  <h2>ofertas del <span id="ciclo"></span></h2>
+  <h2>ofertas del <span class="cursiva" id="ciclo"></span></h2>
   <p class="gris"><span id="por-encargo" hidden>Por encargo: los pido a la marca para vos.</span> Tocá «lo quiero» y mandame tu pedido por WhatsApp.</p>
   <p class="vencido" id="ciclo-vencido" hidden>Este ciclo ya terminó y estoy cargando las ofertas nuevas. Consultame el precio por WhatsApp.</p>
   <div class="filtros" id="filtros"></div>
@@ -63,7 +61,7 @@
 <!-- REVISTAS -->
 <section class="fondo-gris">
   <div class="ancho">
-    <h2>¿buscás otra cosa? mirá las revistas</h2>
+    <h2>¿buscás otra cosa? mirá las <span class="cursiva">revistas</span></h2>
     <p class="gris">Si te gusta algo, mandame una captura y te lo consigo.</p>
     <div class="revistas">
       <a class="natura" id="link-natura" href="#"><b>Natura</b>ver revista</a>
@@ -75,7 +73,7 @@
 
 <!-- CÓMO COMPRAR -->
 <section class="ancho">
-  <h2>cómo comprar</h2>
+  <h2>cómo <span class="cursiva">comprar</span></h2>
   <ol class="pasos">
     <li><b>Elegí</b>Sumá productos acá o miralos en las revistas.</li>
     <li><b>Pagá como prefieras</b>Con tarjeta, transferencia o efectivo. Abajo te cuento las opciones.</li>
@@ -86,7 +84,7 @@
 <!-- CÓMO PAGAR -->
 <section class="fondo-gris">
   <div class="ancho">
-    <h2>pagá como prefieras</h2>
+    <h2>pagá como <span class="cursiva">prefieras</span></h2>
     <div class="pagos">
 
       <div class="pago">
@@ -119,9 +117,9 @@
 </section>
 
 <!-- SUMATE -->
-<section class="sumate">
+<section class="sumate brillos">
   <div class="ancho">
-    <h2>¿querés vender o comprar con descuento?</h2>
+    <h2>¿querés vender o comprar con <span class="cursiva">descuento?</span></h2>
     <p>Sumate como consultora Natura y Avon. Soy nivel Oro: te cuento cómo arrancar y te acompaño en tus primeros pedidos.</p>
     <a class="boton blanco" id="link-sumate" href="#">quiero que me cuentes</a>
   </div>
