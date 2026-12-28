@@ -160,7 +160,7 @@ footer a { display: inline-block; padding: 10px; color: var(--naranja-oscuro); f
   .etiqueta { font-size: 24px; }
   .grilla { grid-template-columns: repeat(3, 1fr); gap: 32px 20px; }
   .pasos { grid-template-columns: repeat(3, 1fr); gap: 36px; }
-  .pagos { grid-template-columns: 1fr 1fr; }
+  .pagos { grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
 }
 @media (min-width: 1000px) {
   .grilla { grid-template-columns: repeat(4, 1fr); }
