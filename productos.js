@@ -1,10 +1,10 @@
 // ESTE ES EL ÚNICO ARCHIVO QUE HAY QUE TOCAR EN CADA CICLO
 
-const CICLO = "ciclo 1 · 2027";
+const CICLO = "ciclo 2 · 2027";
 
 // Último día del ciclo (año-mes-día). Al día siguiente la página avisa sola
 // que los precios pueden haber cambiado. Si lo dejás vacío "", no avisa.
-const CICLO_HASTA = "2026-12-29";
+const CICLO_HASTA = "";
 
 // Cuotas sin interés de Natura Pay (promo de la marca, vigente hasta el ciclo 3)
 // Desde TRES_CUOTAS_DESDE son 3 cuotas. Si el pedido es menor, son 2.
@@ -21,15 +21,15 @@ const LINK_INSTAGRAM = "https://www.instagram.com/anto.naturayavon/";
 const LINK_STOCK = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTO_1oSTyBnY9jiB7YLYkcfydOwKfrXWJG1_SK0E8L-m7eiZTLlqV_gS5IZe2mRo3Z4IIfDg5UdDkbp/pub?gid=172062717&single=true&output=csv";
 
 // Links de las revistas: cambian en cada ciclo
-const LINK_NATURA = "https://short.natura.com/zLK0kbG";
-const LINK_AVON = "https://encurtador.naturaavon.com/v1l8G-m";
-const LINK_CASA = "https://encurtador.naturaavon.com/zBT1-1z";
+const LINK_NATURA = "https://short.natura.com/Vu0fJJD";
+const LINK_AVON = "https://encurtador.naturaavon.com/U9_nBVI";
+const LINK_CASA = "https://encurtador.naturaavon.com/PkLLqFZ";
 
 // Aviso de arriba. "hasta" es el último día que se muestra (año-mes-día)
 const AVISO = {
-  texto: "Reyes: pedí tus regalos hasta el 29/12",
-  link: LINK_CASA,
-  hasta: "2026-12-29"
+  texto: "Reyes: tengo regalos con entrega inmediata",
+  link: "#stock",
+  hasta: "2027-01-06"
 };
 
 // ---------- ENTREGA INMEDIATA ----------
@@ -71,7 +71,7 @@ const STOCK = [
   { nombre: "Repuesto crema frambuesa y pimienta rosa", detalle: "Tododia, 400 ml", marca: "Natura", categoria: "cuerpo", precio: 13500, antes: 17000, unidades: 5, img: "stock/repuesto-frambuesa" },
   { nombre: "Jabones mango rosa y agua de coco", detalle: "Tododia, 5 de 90 g", marca: "Natura", categoria: "cuerpo", precio: 13000, antes: 16200, unidades: 1, img: "stock/jabones-mango" },
   { nombre: "Jabones frambuesa y pimienta rosa", detalle: "Tododia, 5 de 90 g", marca: "Natura", categoria: "cuerpo", precio: 13000, antes: 16200, unidades: 1, img: "stock/jabones-frambuesa" },
-  { nombre: "Body splash cereza negra y praliné", detalle: "Tododia, 200 ml", marca: "Natura", categoria: "cuerpo", precio: 30000, antes: 33100, unidades: 1, img: "stock/splash-cereza" },
+  { nombre: "Body splash cereza negra y praliné", detalle: "Tododia, 200 ml", marca: "Natura", categoria: "cuerpo", precio: 30000, antes: 33100, unidades: 2, img: "stock/splash-cereza" },
   { nombre: "Crema cereza negra y praliné", detalle: "Tododia, 400 ml", marca: "Natura", categoria: "cuerpo", precio: 20000, antes: 22400, unidades: 2, img: "stock/crema-cereza" },
   { nombre: "Jabones cereza negra y praliné", detalle: "Tododia, 5 de 90 g", marca: "Natura", categoria: "cuerpo", precio: 15000, antes: 16200, unidades: 1, img: "stock/jabones-cereza" },
   { nombre: "Jabones mora roja y jabuticaba", detalle: "Tododia, 5 de 90 g", marca: "Natura", categoria: "cuerpo", precio: 14000, antes: 16200, unidades: 1, img: "stock/jabones-mora" },
@@ -96,8 +96,8 @@ const STOCK = [
   { nombre: "Base líquida Power Stay", detalle: "30 ml, tono 140 Q", marca: "Avon", categoria: "maquillaje", precio: 16000, antes: 39400, unidades: 1, img: "stock/base-power-stay" },
   { nombre: "Máscara de volumen para pestañas", detalle: "Make Up + Care, 10 ml", marca: "Avon", categoria: "maquillaje", precio: 18000, antes: 39900, unidades: 2, img: "stock/mascara-volumen" },
   { nombre: "Máscara alargadora para pestañas", detalle: "Color Trend Super Looong, 8 ml", marca: "Avon", categoria: "maquillaje", precio: 10000, antes: 16800, unidades: 1, img: "stock/mascara-alargadora" },
-  { nombre: "Gloss labial con sérum", detalle: "Make Up + Care, FPS 20. Uno de cada tono: cereza, rosa encanto y nude rosado", marca: "Avon", categoria: "maquillaje", precio: 16900, antes: 30700, unidades: 3, aclarar: "tono", img: "stock/gloss-avon" },
-  { nombre: "Rubor en polvo", detalle: "Ultra Color, 8 g. Uno de cada tono: red, rosa toscano y uva borgoña", marca: "Avon", categoria: "maquillaje", precio: 16000, antes: 29900, unidades: 3, aclarar: "tono", img: "stock/rubor" },
+  { nombre: "Rubor en polvo red", detalle: "Ultra Color, 8 g", marca: "Avon", categoria: "maquillaje", precio: 16000, antes: 29900, unidades: 1, img: "stock/rubor" },
+  { nombre: "Gloss labial con sérum cereza cristal", detalle: "Make Up + Care, FPS 20", marca: "Avon", categoria: "maquillaje", precio: 16900, antes: 30700, unidades: 1, img: "stock/gloss-cereza" },
   { nombre: "Labial mate roseberry red", detalle: "Ultra Color, 3,6 g", marca: "Avon", categoria: "maquillaje", precio: 12000, antes: 19400, unidades: 1, img: "stock/labial-roseberry" },
   { nombre: "Labial fucsia", detalle: "Color Trend Kiss Hidra, 3,6 g", marca: "Avon", categoria: "maquillaje", precio: 6000, antes: 10700, unidades: 1, img: "stock/labial-fucsia" },
   { nombre: "Labial cremoso pink paradise", detalle: "Faces Multimix, 3,5 g", marca: "Natura", categoria: "maquillaje", precio: 9000, antes: 12500, unidades: 1, img: "stock/labial-faces" },
@@ -132,11 +132,9 @@ const STOCK = [
   { nombre: "Protector solar facial FPS 30", detalle: "Anew, extra mate para piel oleosa, 40 g", marca: "Avon", categoria: "solares", precio: 18000, antes: 31000, unidades: 1, img: "stock/solar-anew-30" },
   { nombre: "Protector solar para niños FPS 50", detalle: "Avon Care Sun+ Kids, 120 ml", marca: "Avon", categoria: "solares", precio: 15100, unidades: 1, img: "stock/solar-kids" },
   { nombre: "Roll on avellana y casis", detalle: "Tododia, 70 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 3, img: "stock/deo-avellana" },
-  { nombre: "Roll on erva doce", detalle: "70 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 3, img: "stock/deo-erva-doce" },
   { nombre: "Roll on sin perfume", detalle: "Tododia, 70 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 3, img: "stock/deo-sin-perfume" },
   { nombre: "Roll on algodón", detalle: "Tododia, 70 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 1, img: "stock/deo-algodon" },
-  { nombre: "Roll on mora y flor de durazno", detalle: "Tododia, 70 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 1, img: "stock/rollon-mora-durazno" },
-  { nombre: "Roll on cero aluminio", detalle: "Tododia, 70 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 2, img: "stock/deo-zero" },
+  { nombre: "Roll on zero aluminio", detalle: "Tododia, 70 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 2, img: "stock/deo-zero" },
   { nombre: "Roll on Kaiak clásico", detalle: "femenino, 75 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 2, img: "stock/deo-kaiak-fem" },
   { nombre: "Roll on Kaiak aventura", detalle: "masculino, 75 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 1, img: "stock/deo-kaiak-aventura" },
   { nombre: "Roll on Homem clásico", detalle: "masculino, 75 ml", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 2, img: "stock/deo-homem" },
@@ -144,7 +142,13 @@ const STOCK = [
   { nombre: "Desodorante en crema erva doce", detalle: "80 g", marca: "Natura", categoria: "desodorantes", precio: 6000, antes: 7300, unidades: 1, img: "stock/deo-crema-erva" },
   { nombre: "Desodorante en crema mango rosa y coco", detalle: "Tododia, 50 g", marca: "Natura", categoria: "desodorantes", precio: 5500, antes: 5800, unidades: 2, img: "stock/deo-crema-mango" },
   { nombre: "Spray corporal Kaiak clásico", detalle: "femenino, 100 ml", marca: "Natura", categoria: "desodorantes", precio: 14000, antes: 16700, unidades: 1, img: "stock/deo-spray-kaiak" },
-  { nombre: "Kaiak clásico (masculino)", detalle: "masculino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 44000, antes: 66200, unidades: 1, img: "stock/kaiak-clasico-masc" }
+  { nombre: "Kaiak clásico (masculino)", detalle: "masculino, 100 ml", marca: "Natura", categoria: "perfumes", precio: 44000, antes: 66200, unidades: 1, img: "stock/kaiak-clasico-masc" },
+  { nombre: "Rubor en polvo rosa toscano", detalle: "Ultra Color, 8 g", marca: "Avon", categoria: "maquillaje", precio: 16000, antes: 29900, unidades: 1, img: "stock/rubor-rosa-toscano" },
+  { nombre: "Rubor en polvo uva borgoña", detalle: "Ultra Color, 8 g", marca: "Avon", categoria: "maquillaje", precio: 16000, antes: 29900, unidades: 1, img: "stock/rubor-uva-borgona" },
+  { nombre: "Gloss con sérum rosa encanto", detalle: "Make Up + Care, FPS 20", marca: "Avon", categoria: "maquillaje", precio: 16900, antes: 30700, unidades: 1, img: "stock/gloss-rosa-encanto" },
+  { nombre: "Gloss con sérum nude rosado", detalle: "Make Up + Care, FPS 20", marca: "Avon", categoria: "maquillaje", precio: 16900, antes: 30700, unidades: 1, img: "stock/gloss-nude-rosado" },
+  { nombre: "Delineador en fibra negro", detalle: "Faces, caneta para ojos, 1 ml", marca: "Natura", categoria: "maquillaje", precio: 7000, antes: 10800, unidades: 1, img: "stock/delineador-fibra" },
+  { nombre: "Una Art", detalle: "femenino, eau de parfum, 50 ml", marca: "Natura", categoria: "perfumes", precio: 65000, antes: 119900, unidades: 1, img: "stock/una-art" }
 ];
 
 // ---------- OFERTAS DEL CICLO (por encargo) ----------
@@ -156,16 +160,16 @@ const STOCK = [
 //   precioDesde2: precio de cada uno si llevan 2 o más
 //   aclarar: lo que el cliente tiene que elegir (tono, versión). Se lo pide en el WhatsApp
 const PRODUCTOS = [
-  { nombre: "Kaiak urbe masculino", detalle: "Eau de toilette 100 ml", marca: "Natura", categoria: "perfumería", precio: 66200, dosPorUno: true, img: "kaiak" },
-  { nombre: "Essencial exclusivo floral", detalle: "Eau de parfum femenino 100 ml", marca: "Natura", categoria: "perfumería", precio: 75400, antes: 107800, img: "essencial" },
-  { nombre: "Chronos Derma antioleosidad", detalle: "Limpieza 130 g + sérum 30 ml + protector FPS 30 50 ml", marca: "Natura", categoria: "rostro", precio: 87000, antes: 158300, img: "chronos" },
-  { nombre: "Kit Today Tomorrow Always This Love", detalle: "Eau de parfum 50 ml + 15 ml", marca: "Avon", categoria: "regalos", precio: 58800, antes: 107000, img: "tta" },
-  { nombre: "Luna clásico o absoluta", detalle: "Eau de toilette femenino 75 ml", marca: "Natura", categoria: "perfumería", precio: 54600, antes: 78100, aclarar: "clásico o absoluta", img: "luna" },
-  { nombre: "Avon Care Sun+ FPS 50", detalle: "Protector solar rostro y cuerpo 250 g", marca: "Avon", categoria: "cuidados corporales", precio: 30200, antes: 46500, img: "sun" },
-  { nombre: "Tododia mora y flor de durazno", detalle: "Crema nutritiva corporal 400 ml", marca: "Natura", categoria: "cuidados corporales", precio: 19000, antes: 22400, img: "tododia" },
-  { nombre: "Avon Care aceite de coco", detalle: "Crema corporal edición verano 1 L", marca: "Avon", categoria: "cuidados corporales", precio: 20700, antes: 31900, img: "coco" },
-  { nombre: "Humor transforma", detalle: "Eau de toilette unisex 75 ml", marca: "Natura", categoria: "perfumería", precio: 44500, antes: 63600, img: "humor" },
-  { nombre: "Una gloss labial", detalle: "Brillo labial 5 ml, varios tonos", marca: "Natura", categoria: "maquillaje", precio: 22425, antes: 29900, precioDesde2: 19435, etiqueta: "hasta 35% off", aclarar: "tono", img: "una" },
-  { nombre: "Ekos frescor cupuaçu", detalle: "Eau de toilette 150 ml", marca: "Natura", categoria: "perfumería", precio: 33600, antes: 48000, img: "ekos" },
-  { nombre: "Power Stay", detalle: "Eau de parfum 50 ml", marca: "Avon", categoria: "perfumería", precio: 49000, antes: 70200, img: "power" }
+  { nombre: "Dúo Humor beija", detalle: "Eau de toilette femenino + masculino, 75 ml cada uno", marca: "Natura", categoria: "regalos", precio: 78800, antes: 131400, img: "duo-beija" },
+  { nombre: "Kit Kaiak aventura femenino", detalle: "Eau de toilette 100 ml + hidratante 2 en 1 390 ml", marca: "Natura", categoria: "regalos", precio: 64800, antes: 92500, img: "kit-aventura" },
+  { nombre: "Paris Très Chic", detalle: "Eau de parfum 30 ml, 6 fragancias", marca: "Avon", categoria: "perfumería", precio: 28380, antes: 35520, aclarar: "fragancia", img: "paris-chic" },
+  { nombre: "Essencial Único", detalle: "Eau de parfum 90 ml, femenino o masculino", marca: "Natura", categoria: "perfumería", precio: 95500, antes: 136500, aclarar: "femenino o masculino", img: "essencial-unico" },
+  { nombre: "Kit Blush Bouquet", detalle: "Eau de parfum 30 ml + labial cremoso nude terracota", marca: "Avon", categoria: "regalos", precio: 39000, antes: 60120, img: "blush-bouquet" },
+  { nombre: "Kaiak 21K femenino", detalle: "Eau de toilette 100 ml", marca: "Natura", categoria: "perfumería", precio: 48200, antes: 68900, img: "kaiak-21k" },
+  { nombre: "Kit Homem Elo", detalle: "Eau de parfum 100 ml + crema para antes y después de afeitar 75 ml + 3 jabones", marca: "Natura", categoria: "regalos", precio: 82400, antes: 117700, img: "kit-elo" },
+  { nombre: "Luna intenso", detalle: "Eau de parfum femenino 50 ml", marca: "Natura", categoria: "perfumería", precio: 60400, antes: 86400, img: "luna-intenso" },
+  { nombre: "Delineador Glimmerstick", detalle: "Lápiz retráctil, varios tonos", marca: "Avon", categoria: "maquillaje", precio: 13300, dosPorUno: true, aclarar: "tonos", img: "glimmerstick" },
+  { nombre: "Chronos Derma lifting y firmeza", detalle: "Sérum intensivo 30 ml", marca: "Natura", categoria: "rostro", precio: 54860, antes: 84400, img: "chronos-lifting" },
+  { nombre: "Máscara de pestañas Faces", detalle: "7 ml, mega fantástica o incolora", marca: "Natura", categoria: "maquillaje", precio: 12100, antes: 17300, aclarar: "mega fantástica o incolora", img: "mascara-faces" },
+  { nombre: "Esmaltes Color Trend", detalle: "7 ml, varios tonos", marca: "Avon", categoria: "maquillaje", precio: 3000, antes: 6000, aclarar: "tono", img: "esmaltes" }
 ];
