@@ -4,7 +4,7 @@ Trabajo real para una clienta: una consultora de belleza que tiene su propio emp
 
 **[Ver la página online](https://lla687.github.io/cliente-antonela-bonomi-natura-avon/)**
 
-![Capturas de la página en el celular: portada, productos con el pedido armado y medios de pago](captura.jpg)
+![Capturas de la página en el celular: entrega inmediata, ofertas del ciclo con un pedido armado y medios de pago](captura.jpg)
 
 ## El problema
 
@@ -20,7 +20,7 @@ Un folleto digital pensado para el celular, que se abre desde el link de su Inst
 - Calcula solo el porcentaje de descuento, las promos 2x1 y los precios por cantidad.
 - Arma el mensaje de WhatsApp con los productos, las cantidades y el total.
 - Guarda el pedido en el navegador, para que no se pierda al cerrar la página, y permite vaciarlo con dos toques.
-- Enlaza a las revistas digitales y a la tienda online de la consultora.
+- Enlaza a las revistas digitales de cada ciclo.
 - Muestra primero los productos con entrega inmediata, con las unidades que quedan.
 - Lee ese stock de una planilla de Google: la consultora anota una venta y la página se actualiza sola. Si la planilla no responde, usa una lista de respaldo.
 - Calcula las cuotas sin interés según el total del pedido.
